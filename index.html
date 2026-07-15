@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA — Minimalist Storefront</title>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+    <!-- Premium Header -->
+    <header class="app-header">
+        <div class="header-container">
+            <a href="#" class="brand-logo">A U R A</a>
+            <nav class="nav-links">
+                <a href="#shop" class="active">Shop</a>
+            </nav>
+            <div class="header-actions">
+                <button id="toggle-theme" class="icon-btn" aria-label="Toggle Theme">
+                    <i class="fa-regular fa-moon"></i>
+                </button>
+                <button id="open-wishlist-drawer" class="icon-btn wishlist-trigger" aria-label="Open Wishlist Drawer">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="wishlist-badge" id="global-wishlist-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-bg-gradient"></div>
+            <div class="hero-content">
+                <span class="hero-tag">AURA ESSENTIALS</span>
+                <h1 class="hero-title">Architectural Minimalism for Modern Living</h1>
+                <p class="hero-subtitle">Curated high-end design objects designed to bring clarity, calm, and utility to your everyday space.</p>
+                <a href="#shop" class="btn-primary">Explore Collection</a>
+            </div>
+        </section>
+
+        <!-- Product Gallery Section -->
+        <section id="shop" class="shop-section">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">The Gallery</h2>
+                    <p class="section-subtitle">Select objects crafted with absolute precision.</p>
+                </div>
+                <!-- Categories filter -->
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-category="all">All Objects</button>
+                    <button class="filter-tab" data-category="Tech">Tech Setup</button>
+                    <button class="filter-tab" data-category="Home">Home Decor</button>
+                    <button class="filter-tab" data-category="Office">Office Essentials</button>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="products-grid">
+                <!-- Dynamically injected via JavaScript -->
+            </div>
+        </section>
+
+
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="footer-container">
+            <p class="footer-copyright">&copy; 2026 AURA Inc. All rights reserved.</p>
+            <p class="footer-tagline">Architectural Minimalism & Curated Design</p>
+        </div>
+    </footer>
+
+    <!-- Wishlist Sidebar / Drawer -->
+    <div class="wishlist-drawer-overlay" id="wishlist-drawer-overlay"></div>
+    <div class="wishlist-drawer" id="wishlist-drawer">
+        <div class="drawer-header">
+            <h2 class="drawer-title">Collections</h2>
+            <button id="close-wishlist-drawer" class="icon-btn" aria-label="Close Wishlist Drawer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Collapsible Active Collection Selector -->
+        <div class="drawer-active-container">
+            <button class="drawer-active-toggle" id="drawer-active-toggle">
+                <span>Active: <span id="active-list-label-display">None</span></span>
+                <i class="fa-solid fa-chevron-down toggle-icon"></i>
+            </button>
+            <div class="drawer-active-content" id="drawer-active-content">
+                <div class="drawer-field-group">
+                    <label class="input-label-sm" for="drawer-active-list">Select Collection</label>
+                    <div class="drawer-input-inline">
+                        <select id="drawer-active-list" class="custom-select-sm" style="flex-grow: 1;">
+                            <!-- Dynamically injected -->
+                        </select>
+                        <button id="drawer-delete-list-btn" class="btn-secondary-sm" title="Delete Active Collection" style="padding: 10px; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fa-regular fa-trash-can"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="drawer-field-group">
+                    <label class="input-label-sm" for="drawer-new-list-name">Create New Collection</label>
+                    <div class="drawer-input-inline">
+                        <input type="text" id="drawer-new-list-name" placeholder="Collection name..." class="custom-input-sm">
+                        <button id="drawer-create-list-btn" class="btn-primary-sm"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+                <!-- Products inside active list -->
+                <div class="drawer-content" id="drawer-items-container">
+                    <!-- Dynamically injected -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Collapsible Merge Utility inside Drawer -->
+        <div class="drawer-merge-container">
+            <button class="drawer-merge-toggle" id="drawer-merge-toggle">
+                <span><i class="fa-solid fa-code-merge"></i> Merge Collections</span>
+                <i class="fa-solid fa-chevron-down toggle-icon"></i>
+            </button>
+            <div class="drawer-merge-content" id="drawer-merge-content">
+                <div class="drawer-field-group">
+                    <label class="input-label-sm" for="drawer-merge-source-a">Source Collection A</label>
+                    <select id="drawer-merge-source-a" class="custom-select-sm">
+                        <!-- Dynamically injected -->
+                    </select>
+                </div>
+                <div class="drawer-field-group">
+                    <label class="input-label-sm" for="drawer-merge-source-b">Source Collection B</label>
+                    <select id="drawer-merge-source-b" class="custom-select-sm">
+                        <!-- Dynamically injected -->
+                    </select>
+                </div>
+                <div class="drawer-field-group">
+                    <label class="input-label-sm" for="drawer-merged-list-name">New Collection Name</label>
+                    <input type="text" id="drawer-merged-list-name" placeholder="Combined collection name..." class="custom-input-sm">
+                </div>
+                <button id="drawer-execute-merge-btn" class="btn-primary-sm full-width" disabled>Merge & Save</button>
+            </div>
+        </div>
+
+        <div class="drawer-footer">
+            <div class="drawer-summary">
+                <span>Total Items:</span>
+                <span id="drawer-total-count">0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Add To Wishlist Modal / Popover -->
+    <div class="modal-overlay" id="quick-add-modal-overlay"></div>
+    <div class="modal" id="quick-add-modal">
+        <div class="modal-header">
+            <h3 class="modal-title">Select Collection</h3>
+            <button id="close-quick-add-modal" class="icon-btn" aria-label="Close selection modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <p class="modal-description">Choose which wishlist to add <span id="modal-product-title" class="product-highlight"></span> to:</p>
+            <div class="wishlist-options-list" id="modal-wishlist-options">
+                <!-- Injected via JS -->
+            </div>
+            <div class="modal-action-divider">or</div>
+            <div class="modal-new-list-group">
+                <input type="text" id="modal-new-list-name" placeholder="Create a new collection...">
+                <button id="modal-create-add-btn" class="btn-primary-sm">Create & Add</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification System -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Custom JavaScript -->
+    <script src="app.js?v=2"></script>
+</body>
+</html>
